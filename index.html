@@ -1,310 +1,97 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Guilherme Motta em computação em nuvem. Explore o laboratório AWS de processamento de peças com SQS, Lambda e CloudWatch.">
+  <meta name="description" content="Guilherme Motta’s cloud computing portfolio. Explore an AWS lab for processing industrial events with SQS, Lambda, and CloudWatch.">
   <meta name="theme-color" content="#101e2e">
-  <title>Guilherme Motta | Portfólio de computação em nuvem</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #142235;
-      --muted: #475a6d;
-      --night: #101e2e;
-      --night-text: #eaf4ff;
-      --night-muted: #b5c8da;
-      --sky: #8be7fa;
-      --blue: #12546b;
-      --edge: #d6e1e8;
-      --paper: #f5f8fa;
-      --shell: 72rem;
-      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-      --sans: "Inter", "Segoe UI", system-ui, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
-    body { margin: 0; font: 1rem/1.65 var(--sans); color: var(--ink); background: var(--paper); }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { line-height: 1.08; text-wrap: balance; }
-    a { color: inherit; text-underline-offset: .22em; }
-    button { font: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #2586a5; outline-offset: 4px; }
-    .masthead a:focus-visible, .hero a:focus-visible, .hero button:focus-visible { outline-color: var(--sky); }
-    .wrap { width: min(calc(100% - 3rem), var(--shell)); margin-inline: auto; }
-    .skip { position: absolute; inset: .75rem auto auto .75rem; padding: .6rem 1rem; background: white; color: var(--ink); transform: translateY(-160%); }
-    .skip:focus { transform: none; z-index: 2; }
-
-    .intro {
-      color: var(--night-text);
-      background: radial-gradient(ellipse at 83% 18%, #1c3b52 0%, transparent 49%), var(--night);
-    }
-    .masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .75rem 2rem;
-      padding-block: 1.3rem;
-      border-bottom: 1px solid #ffffff28;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      font-weight: 750;
-      letter-spacing: -.02em;
-      text-decoration: none;
-    }
-    .monogram {
-      display: grid;
-      place-items: center;
-      min-width: 2.1rem;
-      height: 2.1rem;
-      border: 1px solid #8be7fa70;
-      border-radius: .45rem;
-      color: var(--sky);
-      font: 700 .76rem var(--mono);
-    }
-    .nav { display: flex; flex-wrap: wrap; gap: .4rem clamp(.9rem, 2.6vw, 2rem); }
-    .nav a { padding-block: .3rem; color: var(--night-muted); font-size: .92rem; text-decoration: none; }
-    .nav a:hover, .brand:hover { color: var(--sky); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: clamp(2rem, 5vw, 4.75rem);
-      padding-block: clamp(3rem, 8vw, 6.7rem);
-    }
-    .hero h1 {
-      font-size: clamp(2.7rem, 5.9vw, 5.25rem);
-      line-height: .98;
-      letter-spacing: -.068em;
-      font-weight: 780;
-    }
-    .hero h1 span { display: block; color: var(--sky); }
-    .hero-lead { margin-top: 1.55rem; max-width: 39ch; color: var(--night-muted); font-size: clamp(1rem, 2vw, 1.17rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      min-height: 2.9rem;
-      padding: .63rem .95rem;
-      border: 1px solid transparent;
-      border-radius: .55rem;
-      font-weight: 700;
-      font-size: .92rem;
-      line-height: 1.35;
-      text-decoration: none;
-      transition: background-color .16s ease, border-color .16s ease, color .16s ease;
-    }
-    .primary { background: var(--sky); color: #102637; }
-    .primary:hover { background: #c5f5ff; }
-    .secondary { border-color: #7798ad77; color: var(--night-text); }
-    .secondary:hover { border-color: var(--sky); color: var(--sky); }
-
-    .flow {
-      margin: 0;
-      min-width: 0;
-      padding: clamp(1rem, 3vw, 1.7rem);
-      border: 1px solid #51768f;
-      border-radius: 1.2rem;
-      background-color: #14273a;
-      background-image: linear-gradient(#9eceff0a 1px, transparent 1px),
-                        linear-gradient(90deg, #9eceff0a 1px, transparent 1px);
-      background-size: 1.4rem 1.4rem;
-      box-shadow: 0 16px 50px #0714217f;
-    }
-    .flow-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; margin-bottom: 1.1rem; }
-    .flow-title { font-size: 1rem; font-weight: 750; }
-    .flow-controls { display: flex; flex-wrap: wrap; gap: .28rem; }
-    .flow-controls[hidden] { display: none; }
-    .scenario {
-      min-height: 2.15rem;
-      padding: .28rem .58rem;
-      border: 1px solid #7492a77a;
-      border-radius: .35rem;
-      background: #122438;
-      color: var(--night-muted);
-      font-size: .77rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .scenario:hover, .scenario[aria-pressed="true"] { border-color: var(--sky); color: #d6f8ff; background: #1b3e51; }
-    .flow-list { display: grid; gap: .45rem; padding: 0; margin: 0; list-style: none; }
-    .flow-step {
-      display: grid;
-      grid-template-columns: minmax(5.4rem, .8fr) 1fr;
-      align-items: center;
-      gap: .65rem;
-      min-height: 3.2rem;
-      padding: .55rem .72rem;
-      border: 1px solid #557890aa;
-      border-radius: .5rem;
-      background: #102236;
-    }
-    .flow-step strong { font-size: .9rem; }
-    .flow-step span { color: var(--night-muted); font-size: .79rem; line-height: 1.35; }
-    .connector { display: block; padding-left: .8rem; color: var(--sky); font: 700 .9rem/.8 var(--mono); }
-    .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
-    .outcome {
-      padding: .6rem .68rem;
-      border: 1px solid #557890aa;
-      border-radius: .5rem;
-      background: #102236;
-    }
-    .outcome strong { display: block; font-size: .84rem; line-height: 1.25; }
-    .outcome span { display: block; margin-top: .18rem; color: var(--night-muted); font-size: .76rem; line-height: 1.3; }
-    .flow[data-result="valid"] .outcome-valid { border-color: #88dfd3; background: #153943; }
-    .flow[data-result="invalid"] .outcome-invalid { border-color: #f6c691; background: #3b3031; }
-    .flow-note { min-height: 3.1em; margin-top: .8rem; color: var(--night-muted); font: .8rem/1.55 var(--mono); }
-
-    .section { color: var(--ink); background: var(--paper); padding-block: clamp(3rem, 6.8vw, 5.6rem); }
-    .section + .section { border-top: 1px solid var(--edge); }
-    .label { margin-bottom: .65rem; color: var(--blue); font: 750 .77rem/1.5 var(--mono); letter-spacing: .065em; text-transform: uppercase; }
-    .section h2 { font-size: clamp(2rem, 4.4vw, 3.35rem); letter-spacing: -.055em; }
-    .section-lead { max-width: 63ch; margin-top: 1rem; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; margin-top: 1.05rem; }
-    .text-link { display: inline-flex; align-items: center; gap: .32rem; color: var(--blue); font-weight: 750; font-size: .9rem; }
-    .text-link:hover { color: #1a7892; }
-
-    .evidence { margin-top: 2rem; }
-    .evidence h3 { margin-bottom: .47rem; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.03em; }
-    .evidence-note { margin-bottom: 1rem; color: var(--muted); font-size: .92rem; }
-    .result-grid, .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .result {
-      min-width: 0;
-      padding: 1.1rem 1.25rem;
-      border: 1px solid var(--edge);
-      border-top: 3px solid #258b81;
-      border-radius: .65rem;
-      background: #fff;
-    }
-    .result-invalid { border-top-color: #a36a31; }
-    .result h4 { margin: 0 0 .35rem; font-size: 1.02rem; }
-    .result p { color: var(--muted); font-size: .94rem; }
-    code { color: #164b63; font: .92em var(--mono); overflow-wrap: anywhere; }
-    .test-footer { margin-top: 1.05rem; }
-    .test-footer p { margin-top: .45rem; color: var(--muted); font-size: .84rem; }
-
-    .other { background: #eaf1f5; }
-    .project-grid { margin-top: 1.35rem; }
-    .project {
-      display: grid;
-      justify-items: start;
-      align-content: start;
-      gap: .65rem;
-      padding: 1.1rem 1.25rem;
-      border: 1px solid #d0dce5;
-      border-radius: .65rem;
-      background: white;
-    }
-    .project h3 { font-size: 1.13rem; }
-    .project p { color: var(--muted); font-size: .94rem; }
-    .footer { padding-block: 1.35rem; background: var(--night); color: var(--night-muted); }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; font-size: .9rem; }
-    .footer a { color: var(--night-text); }
-
-    @media (max-width: 55rem) {
-      .hero { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-lead { max-width: 56ch; }
-      .flow { max-width: 38rem; }
-    }
-    @media (max-width: 34rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .masthead { gap: .65rem 1rem; padding-block: .9rem; }
-      .nav { gap: .25rem .9rem; }
-      .hero { padding-block: 2.5rem; }
-      .hero h1 { font-size: clamp(2.35rem, 9.5vw, 3.3rem); }
-      .result-grid, .project-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 23rem) {
-      .flow-step { grid-template-columns: 1fr; gap: .1rem; }
-      .outcomes { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+  <title>Guilherme Motta | Cloud Computing Portfolio</title>
+  <link rel="canonical" href="https://guimotta11.github.io/">
+  <link rel="alternate" hreflang="en" href="https://guimotta11.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://guimotta11.github.io/pt/">
+  <link rel="alternate" hreflang="es" href="https://guimotta11.github.io/es/">
+  <link rel="alternate" hreflang="x-default" href="https://guimotta11.github.io/">
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <script src="/assets/portfolio.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <a class="skip" href="#conteudo">Skip to content</a>
   <div class="intro">
     <header class="wrap masthead">
-      <a class="brand" href="./"><span class="monogram" aria-hidden="true">GM</span> Guilherme Motta</a>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#laboratorio">Laboratório</a>
-        <a href="#projetos">Projetos</a>
+      <a class="brand" href="/"><span class="monogram" aria-hidden="true">GM</span> Guilherme Motta</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#laboratorio">Lab</a>
+        <a href="#projetos">Projects</a>
         <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Language">
+        <a href="/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a>
+        <a href="/es/" lang="es" hreflang="es">Español</a>
       </nav>
     </header>
 
     <main id="conteudo" tabindex="-1">
       <div class="wrap hero">
         <div>
-          <h1>Computação em nuvem <span>na prática.</span></h1>
-          <p class="hero-lead">Estudo computação em nuvem com foco na AWS. Meu primeiro laboratório leva uma simulação de linha de produção em Python para uma arquitetura orientada a eventos.</p>
+          <h1>Cloud computing <span>in practice.</span></h1>
+          <p class="hero-lead">I'm studying cloud computing with a focus on AWS. In my first lab, I adapted a Python production line simulation into an event-driven application.</p>
           <div class="actions">
-            <a class="button primary" href="#laboratorio">Conhecer o laboratório <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#testes">Ver os resultados</a>
+            <a class="button primary" href="#laboratorio">Explore the AWS lab <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#testes">See test results</a>
           </div>
         </div>
 
         <figure class="flow" aria-labelledby="flow-title">
           <figcaption class="flow-header">
-            <span class="flow-title" id="flow-title">Fluxo de uma peça na AWS</span>
-            <span class="flow-controls" role="group" aria-label="Cenário do teste" hidden>
-              <button type="button" class="scenario" data-result="valid" aria-pressed="true">Peça válida</button>
-              <button type="button" class="scenario" data-result="invalid" aria-pressed="false">Peça inválida</button>
+            <span class="flow-title" id="flow-title">How a part event moves through AWS</span>
+            <span class="flow-controls" role="group" aria-label="Test scenario" hidden>
+              <button type="button" class="scenario" data-result="valid" data-note="The lab validated part peca-001 and logged it in CloudWatch as peca_processada." aria-pressed="true">Valid part</button>
+              <button type="button" class="scenario" data-result="invalid" data-note="Part peca-002 failed validation five times. SQS moved the message to its dead-letter queue." aria-pressed="false">Invalid part</button>
             </span>
           </figcaption>
           <ol class="flow-list">
-            <li class="flow-step"><strong>Amazon SQS</strong><span>Recebe o evento da peça.</span></li>
+            <li class="flow-step"><strong>Amazon SQS</strong><span>Queues the event for the part.</span></li>
             <li class="connector" aria-hidden="true">↓</li>
-            <li class="flow-step"><strong>AWS Lambda</strong><span>Valida o evento em Python e envia os registros ao CloudWatch.</span></li>
+            <li class="flow-step"><strong>AWS Lambda</strong><span>Validates the event in Python and sends logs to CloudWatch.</span></li>
             <li class="connector" aria-hidden="true">↓</li>
             <li class="outcomes">
-              <div class="outcome outcome-valid"><strong>CloudWatch Logs</strong><span>Processamento confirmado.</span></div>
-              <div class="outcome outcome-invalid"><strong>Fila de falhas</strong><span>Mensagem recebida após novas tentativas.</span></div>
+              <div class="outcome outcome-valid"><strong>CloudWatch Logs</strong><span>Processing confirmed.</span></div>
+              <div class="outcome outcome-invalid"><strong>Dead-letter queue</strong><span>Receives the message after retries.</span></div>
             </li>
           </ol>
-          <p class="flow-note" aria-live="polite">Compare o processamento bem-sucedido com o encaminhamento de uma mensagem inválida.</p>
+          <p class="flow-note" aria-live="polite">Compare how the lab handles a valid event and an invalid message.</p>
         </figure>
       </div>
 
       <section class="section" id="laboratorio" aria-labelledby="lab-title">
         <div class="wrap">
-          <p class="label">Projeto em destaque</p>
-          <h2 id="lab-title">Linha de produção industrial</h2>
-          <p class="section-lead">A fila recebe eventos de peças e a função valida cada item. O laboratório usa AWS SAM para definir a infraestrutura e demonstra como mensagens inválidas são tratadas sem repetir o processamento dos itens válidos do mesmo lote.</p>
+          <p class="label">Featured project</p>
+          <h2 id="lab-title">Industrial production line</h2>
+          <p class="section-lead">The queue receives part events, and the Lambda function validates each one. The lab uses AWS SAM to define its infrastructure and shows how a failed message can be retried independently of successful messages in the same batch.</p>
           <div class="links">
-            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial">Ver repositório <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/tree/main/aws-lab">Ler guia de implantação <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial">View repository <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/tree/main/aws-lab">Deployment guide <span aria-hidden="true">↗</span></a>
           </div>
           <div class="evidence" id="testes">
-            <h3>Resultados na AWS</h3>
-            <p class="evidence-note">O template passou no <code>sam validate --lint</code> e a stack de teste foi implantada em <code>us-east-2</code>.</p>
+            <h3>AWS test results</h3>
+            <p class="evidence-note">The template passed <code>sam validate --lint</code>, and the test stack was deployed to <code>us-east-2</code>.</p>
             <div class="result-grid">
               <article class="result">
-                <h4>Peça válida · <code>peca-001</code></h4>
-                <p>O CloudWatch registrou <code>peca_processada</code> na etapa de inspeção.</p>
+                <h4>Valid part · <code>peca-001</code></h4>
+                <p>CloudWatch logged <code>peca_processada</code> for the inspection stage.</p>
               </article>
               <article class="result result-invalid">
-                <h4>Peça inválida · <code>peca-002</code></h4>
-                <p>Após cinco falhas de validação, a mesma mensagem chegou à fila de falhas do SQS.</p>
+                <h4>Invalid part · <code>peca-002</code></h4>
+                <p>After five validation failures, the same message reached the SQS dead-letter queue.</p>
               </article>
             </div>
             <div class="test-footer">
               <div class="links">
-                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial#resultados-dos-testes-na-aws">Resultados no README <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/pull/1">Registro da validação no PR #1 <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial#resultados-dos-testes-na-aws">Results in the README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/pull/1">Validation record in PR #1 <span aria-hidden="true">↗</span></a>
               </div>
-              <p>A stack e o bucket de implantação foram removidos depois do teste.</p>
+              <p>The test stack and deployment bucket were removed after the test.</p>
             </div>
           </div>
         </div>
@@ -312,17 +99,17 @@
 
       <section class="section other" id="projetos" aria-labelledby="projects-title">
         <div class="wrap">
-          <h2 id="projects-title">Outros projetos</h2>
+          <h2 id="projects-title">Other projects</h2>
           <div class="project-grid">
             <article class="project">
-              <h3>Carga progressiva</h3>
-              <p>Scripts em k6 para estudar o comportamento de uma API sob carga.</p>
-              <a class="text-link" href="https://github.com/guimotta11/carga-progressiva">Ver Carga progressiva <span aria-hidden="true">↗</span></a>
+              <h3>Progressive Load Testing</h3>
+              <p>k6 scripts for studying how an API behaves under load.</p>
+              <a class="text-link" href="https://github.com/guimotta11/carga-progressiva">View Progressive Load Testing <span aria-hidden="true">↗</span></a>
             </article>
             <article class="project">
               <h3>Shopping Cart Simulator</h3>
-              <p>Interface responsiva de um carrinho de compras em HTML e CSS.</p>
-              <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">Ver Shopping Cart Simulator <span aria-hidden="true">↗</span></a>
+              <p>A responsive shopping cart interface built with HTML and CSS.</p>
+              <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">View Shopping Cart Simulator <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </div>
@@ -333,33 +120,8 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>Guilherme Motta</span>
-      <a href="https://github.com/guimotta11">Ver perfil no GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/guimotta11">View GitHub profile <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
-
-  <script>
-    const diagram = document.querySelector(".flow");
-    const controls = diagram.querySelector(".flow-controls");
-    const scenarioButtons = controls.querySelectorAll("button");
-    const note = diagram.querySelector(".flow-note");
-    const outcomes = {
-      valid: "A peça peca-001 foi validada e apareceu no CloudWatch como peca_processada.",
-      invalid: "A peça peca-002 falhou cinco vezes e chegou à fila de falhas do SQS."
-    };
-
-    function showScenario(result) {
-      diagram.dataset.result = result;
-      note.textContent = outcomes[result];
-      scenarioButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.result === result));
-      });
-    }
-
-    scenarioButtons.forEach((button) => {
-      button.addEventListener("click", () => showScenario(button.dataset.result));
-    });
-    showScenario("valid");
-    controls.hidden = false;
-  </script>
 </body>
 </html>

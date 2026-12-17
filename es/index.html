@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Guilherme Motta en computación en la nube. Explora su laboratorio de procesamiento de piezas con Amazon SQS, AWS Lambda y Amazon CloudWatch.">
+  <meta name="theme-color" content="#101e2e">
+  <title>Guilherme Motta | Portafolio de computación en la nube</title>
+  <link rel="canonical" href="https://guimotta11.github.io/es/">
+  <link rel="alternate" hreflang="en" href="https://guimotta11.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://guimotta11.github.io/pt/">
+  <link rel="alternate" hreflang="es" href="https://guimotta11.github.io/es/">
+  <link rel="alternate" hreflang="x-default" href="https://guimotta11.github.io/">
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <script src="/assets/portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir al contenido</a>
+  <div class="intro">
+    <header class="wrap masthead">
+      <a class="brand" href="/es/"><span class="monogram" aria-hidden="true">GM</span> Guilherme Motta</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#projetos">Proyectos</a>
+        <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Idioma">
+        <a href="/" lang="en" hreflang="en">English</a>
+        <a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a>
+        <a href="/es/" lang="es" hreflang="es" aria-current="page">Español</a>
+      </nav>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <div class="wrap hero">
+        <div>
+          <h1>Computación en la nube <span>en la práctica.</span></h1>
+          <p class="hero-lead">Estudio computación en la nube con énfasis en AWS. En mi primer laboratorio adapté una simulación de una línea de producción en Python a una aplicación orientada a eventos.</p>
+          <div class="actions">
+            <a class="button primary" href="#laboratorio">Explorar el laboratorio <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#testes">Ver los resultados</a>
+          </div>
+        </div>
+
+        <figure class="flow" aria-labelledby="flow-title">
+          <figcaption class="flow-header">
+            <span class="flow-title" id="flow-title">Flujo de una pieza en AWS</span>
+            <span class="flow-controls" role="group" aria-label="Escenario de prueba" hidden>
+              <button type="button" class="scenario" data-result="valid" data-note="La pieza peca-001 se validó y quedó registrada en CloudWatch como peca_processada." aria-pressed="true">Pieza válida</button>
+              <button type="button" class="scenario" data-result="invalid" data-note="La pieza peca-002 falló la validación cinco veces. SQS envió el mensaje a la cola de mensajes fallidos." aria-pressed="false">Pieza inválida</button>
+            </span>
+          </figcaption>
+          <ol class="flow-list">
+            <li class="flow-step"><strong>Amazon SQS</strong><span>Recibe el evento de la pieza.</span></li>
+            <li class="connector" aria-hidden="true">↓</li>
+            <li class="flow-step"><strong>AWS Lambda</strong><span>Valida el evento en Python y envía los registros a CloudWatch.</span></li>
+            <li class="connector" aria-hidden="true">↓</li>
+            <li class="outcomes">
+              <div class="outcome outcome-valid"><strong>CloudWatch Logs</strong><span>Procesamiento confirmado.</span></div>
+              <div class="outcome outcome-invalid"><strong>Cola de mensajes fallidos</strong><span>Recibe el mensaje tras los reintentos.</span></div>
+            </li>
+          </ol>
+          <p class="flow-note" aria-live="polite">Compara el procesamiento de un evento válido con el de un mensaje inválido.</p>
+        </figure>
+      </div>
+
+      <section class="section" id="laboratorio" aria-labelledby="lab-title">
+        <div class="wrap">
+          <p class="label">Proyecto destacado</p>
+          <h2 id="lab-title">Línea de producción industrial</h2>
+          <p class="section-lead">La cola recibe eventos de piezas y la función Lambda valida cada uno. El laboratorio define la infraestructura con AWS SAM y muestra cómo reintentar un mensaje fallido de forma independiente de los mensajes procesados correctamente en el mismo lote.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial">Ver repositorio <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/tree/main/aws-lab">Guía de implementación <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes">
+            <h3>Resultados en AWS</h3>
+            <p class="evidence-note">La plantilla pasó la validación con <code>sam validate --lint</code> y la pila de prueba se desplegó en <code>us-east-2</code>.</p>
+            <div class="result-grid">
+              <article class="result">
+                <h4>Pieza válida · <code>peca-001</code></h4>
+                <p>CloudWatch registró <code>peca_processada</code> en la etapa de inspección.</p>
+              </article>
+              <article class="result result-invalid">
+                <h4>Pieza inválida · <code>peca-002</code></h4>
+                <p>Tras cinco errores de validación, el mismo mensaje llegó a la cola de mensajes fallidos de SQS.</p>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial#resultados-dos-testes-na-aws">Resultados en el README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/pull/1">Registro de validación en el PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>La pila de prueba y el bucket de despliegue se eliminaron después de la prueba.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section other" id="projetos" aria-labelledby="projects-title">
+        <div class="wrap">
+          <h2 id="projects-title">Otros proyectos</h2>
+          <div class="project-grid">
+            <article class="project">
+              <h3>Pruebas de carga progresiva</h3>
+              <p>Scripts de k6 para estudiar cómo se comporta una API bajo carga.</p>
+              <a class="text-link" href="https://github.com/guimotta11/carga-progressiva">Ver Pruebas de carga progresiva <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project">
+              <h3>Shopping Cart Simulator</h3>
+              <p>Interfaz adaptable de un carrito de compras en HTML y CSS.</p>
+              <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">Ver Shopping Cart Simulator <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Guilherme Motta</span>
+      <a href="https://github.com/guimotta11">Ver perfil en GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
