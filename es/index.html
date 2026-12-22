@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Guilherme Motta en computación en la nube. Explora su laboratorio de procesamiento de piezas con Amazon SQS, AWS Lambda y Amazon CloudWatch.">
+  <meta name="description" content="Portafolio de Guilherme Motta en computación en la nube. Explora el procesamiento de eventos con Amazon SQS y las pruebas de carga con k6, API Gateway, Lambda y CloudWatch.">
   <meta name="theme-color" content="#101e2e">
   <title>Guilherme Motta | Portafolio de computación en la nube</title>
   <link rel="canonical" href="https://guimotta11.github.io/es/">
@@ -20,7 +20,7 @@
     <header class="wrap masthead">
       <a class="brand" href="/es/"><span class="monogram" aria-hidden="true">GM</span> Guilherme Motta</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a href="#laboratorio">Laboratorio</a>
+        <a href="#laboratorio">Laboratorios</a>
         <a href="#projetos">Proyectos</a>
         <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -35,10 +35,10 @@
       <div class="wrap hero">
         <div>
           <h1>Computación en la nube <span>en la práctica.</span></h1>
-          <p class="hero-lead">Estudio computación en la nube con énfasis en AWS. En mi primer laboratorio adapté una simulación de una línea de producción en Python a una aplicación orientada a eventos.</p>
+          <p class="hero-lead">Estudio computación en la nube con énfasis en AWS. Mis laboratorios exploran el procesamiento orientado a eventos y el rendimiento de APIs con SQS, Lambda, API Gateway, k6 y CloudWatch.</p>
           <div class="actions">
-            <a class="button primary" href="#laboratorio">Explorar el laboratorio <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#testes">Ver los resultados</a>
+            <a class="button primary" href="#laboratorio">Explorar los laboratorios <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#testes-carga">Resultados de carga</a>
           </div>
         </div>
 
@@ -97,15 +97,55 @@
         </div>
       </section>
 
+      <section class="section" id="carga-progressiva" aria-labelledby="load-lab-title">
+        <div class="wrap">
+          <p class="label">Proyecto destacado</p>
+          <h2 id="load-lab-title">Pruebas de carga progresiva en AWS</h2>
+          <p class="section-lead">Grafana k6 aplica una carga creciente a un endpoint de API Gateway protegido por IAM e integrado con AWS Lambda. La infraestructura está definida con AWS SAM y CloudWatch registra las métricas de la API y de la función.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/blob/main/README.es.md">README del repositorio <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/blob/main/aws-lab/README.es.md">Guía de implementación <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes-carga">
+            <h3>Resultados de las pruebas en AWS</h3>
+            <p class="evidence-note">La prueba de 50 segundos pasó por niveles de 2, 5 y 10 solicitudes por segundo. Se cumplieron los cuatro criterios de aceptación de k6.</p>
+            <div class="result-grid">
+              <article class="result load-result">
+                <h4>k6</h4>
+                <dl class="metric-list">
+                  <div><dt>Solicitudes HTTP</dt><dd>258</dd></div>
+                  <div><dt>Verificaciones válidas durante la carga</dt><dd>257/257</dd></div>
+                  <div><dt>Tasa de fallos HTTP</dt><dd>0%</dd></div>
+                  <div><dt>Latencia p95 del cliente</dt><dd>267,17 ms</dd></div>
+                  <div><dt>Iteraciones descartadas</dt><dd>0</dd></div>
+                </dl>
+              </article>
+              <article class="result load-result cloud-result">
+                <h4>CloudWatch</h4>
+                <dl class="metric-list">
+                  <div><dt>Solicitudes en API Gateway</dt><dd>258</dd></div>
+                  <div><dt>Latencia p95 de API Gateway</dt><dd>85,20 ms</dd></div>
+                  <div><dt>Invocaciones de Lambda</dt><dd>258</dd></div>
+                  <div><dt>Duración media de Lambda</dt><dd>52,20 ms</dd></div>
+                  <div><dt>Errores / limitaciones de Lambda</dt><dd>0 / 0</dd></div>
+                </dl>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/blob/main/README.es.md#resultados-de-las-pruebas-en-aws">Resultados en el README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/pull/1">Registro de validación en el PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>CloudWatch confirmó la coincidencia de los 258 identificadores de solicitud entre API Gateway y Lambda. Se eliminaron la pila y el bucket de despliegue.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section other" id="projetos" aria-labelledby="projects-title">
         <div class="wrap">
-          <h2 id="projects-title">Otros proyectos</h2>
+          <h2 id="projects-title">Otro proyecto</h2>
           <div class="project-grid">
-            <article class="project">
-              <h3>Pruebas de carga progresiva</h3>
-              <p>Scripts de k6 para estudiar cómo se comporta una API bajo carga.</p>
-              <a class="text-link" href="https://github.com/guimotta11/carga-progressiva">Ver Pruebas de carga progresiva <span aria-hidden="true">↗</span></a>
-            </article>
             <article class="project">
               <h3>Shopping Cart Simulator</h3>
               <p>Interfaz adaptable de un carrito de compras en HTML y CSS.</p>
