@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Guilherme Motta en computación en la nube. Explora el procesamiento de eventos con Amazon SQS y las pruebas de carga con k6, API Gateway, Lambda y CloudWatch.">
+  <meta name="description" content="Portafolio de Guilherme Motta en AWS. Procesamiento de eventos con SQS, pruebas de carga con k6 y consultas de códigos postales en Android con Cognito, Lambda y DynamoDB.">
   <meta name="theme-color" content="#101e2e">
   <title>Guilherme Motta | Portafolio de computación en la nube</title>
   <link rel="canonical" href="https://guimotta11.github.io/es/">
@@ -35,10 +35,11 @@
       <div class="wrap hero">
         <div>
           <h1>Computación en la nube <span>en la práctica.</span></h1>
-          <p class="hero-lead">Estudio computación en la nube con énfasis en AWS. Mis laboratorios exploran el procesamiento orientado a eventos y el rendimiento de APIs con SQS, Lambda, API Gateway, k6 y CloudWatch.</p>
+          <p class="hero-lead">Estudio computación en la nube con énfasis en AWS. En mis laboratorios proceso eventos con SQS, pruebo el rendimiento de APIs con k6 y uso DynamoDB para guardar consultas de códigos postales de una aplicación Android.</p>
           <div class="actions">
             <a class="button primary" href="#laboratorio">Explorar los laboratorios <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#testes-carga">Resultados de carga</a>
+            <a class="button secondary" href="#miniprojeto-mobile">Consulta de CEP en Android</a>
           </div>
         </div>
 
@@ -137,6 +138,45 @@
                 <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/pull/1">Registro de validación en el PR #1 <span aria-hidden="true">↗</span></a>
               </div>
               <p>CloudWatch confirmó la coincidencia de los 258 identificadores de solicitud entre API Gateway y Lambda. Se eliminaron la pila y el bucket de despliegue.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="miniprojeto-mobile" aria-labelledby="cep-lab-title">
+        <div class="wrap">
+          <p class="label">Proyecto destacado</p>
+          <h2 id="cep-lab-title">Consulta de códigos postales en Android con AWS</h2>
+          <p class="section-lead">La aplicación Android usa Kotlin, Jetpack Compose y Retrofit. Tras iniciar sesión con Cognito, API Gateway valida el token de acceso. Una función Lambda en Python comprueba si hay una dirección vigente en la caché de DynamoDB antes de consultar ViaCEP.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/README.es.md">README del repositorio <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/aws-lab/README.es.md">Guía de implementación <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes-cep">
+            <h3>Resultados de las pruebas en AWS</h3>
+            <p class="evidence-note">Las 13 comprobaciones de integración se completaron con éxito en <code>us-east-2</code>. Probé el control de acceso, los códigos postales inválidos e inexistentes y una nueva consulta a ViaCEP al caducar el registro.</p>
+            <div class="result-grid">
+              <article class="result">
+                <h4>Android 15 · Cognito y PKCE</h4>
+                <p>Tras iniciar sesión, AppAuth regresó a la aplicación. Consulté dos veces el CEP <code>01001-000</code> y vi São Paulo, SP en ambas ocasiones. La primera respuesta llegó de ViaCEP y la segunda de DynamoDB.</p>
+              </article>
+              <article class="result load-result cloud-result">
+                <h4>CloudWatch · Consultas en Android</h4>
+                <dl class="metric-list">
+                  <div><dt>Respuestas HTTP</dt><dd>200 / 200</dd></div>
+                  <div><dt>Primera consulta · ViaCEP</dt><dd>3.176,17 ms</dd></div>
+                  <div><dt>Segunda consulta · DynamoDB</dt><dd>253,19 ms</dd></div>
+                  <div><dt>Identificadores correlacionados</dt><dd>2/2</dd></div>
+                </dl>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/README.es.md#validación">Resultados en el README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/aws-lab/evidence/2026-12-29-android.json">Evidencias de la prueba en Android <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/pull/1">Registro de validación en el PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>Los tiempos corresponden al procesamiento de Lambda en estas dos consultas. Confirmé el cierre de sesión en la aplicación y eliminé la pila de prueba y el bucket de despliegue.</p>
             </div>
           </div>
         </div>
