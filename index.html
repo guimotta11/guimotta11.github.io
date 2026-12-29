@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guilherme Motta’s AWS portfolio covers event processing with SQS, API load testing with k6, and Android postal code lookups with Cognito, Lambda, and DynamoDB.">
+  <meta name="description" content="Guilherme Motta’s AWS labs cover SQS event processing, k6 load testing, Android postal code lookups and a serverless shopping cart with CloudFront and Cognito.">
   <meta name="theme-color" content="#101e2e">
   <title>Guilherme Motta | Cloud Computing Portfolio</title>
   <link rel="canonical" href="https://guimotta11.github.io/">
@@ -21,7 +21,7 @@
       <a class="brand" href="/"><span class="monogram" aria-hidden="true">GM</span> Guilherme Motta</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#laboratorio">AWS labs</a>
-        <a href="#projetos">Projects</a>
+        <a href="#shopping-cart-simulator">Shopping cart</a>
         <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
       <nav class="languages" aria-label="Language">
@@ -35,11 +35,12 @@
       <div class="wrap hero">
         <div>
           <h1>Cloud computing <span>in practice.</span></h1>
-          <p class="hero-lead">I study cloud computing on AWS through three labs. I process events with SQS, test API performance with k6, and build an Android app that caches postal code lookups in DynamoDB.</p>
+          <p class="hero-lead">I study cloud computing through four AWS labs. I process events with SQS, test APIs with k6, cache postal code lookups for an Android app and save shopping carts in DynamoDB.</p>
           <div class="actions">
             <a class="button primary" href="#laboratorio">Explore the AWS labs <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#testes-carga">Load test results</a>
             <a class="button secondary" href="#miniprojeto-mobile">Android CEP lookup</a>
+            <a class="button secondary" href="#testes-carrinho">Cart test results</a>
           </div>
         </div>
 
@@ -182,15 +183,43 @@
         </div>
       </section>
 
-      <section class="section other" id="projetos" aria-labelledby="projects-title">
-        <div class="wrap">
-          <h2 id="projects-title">Other project</h2>
-          <div class="project-grid">
-            <article class="project">
-              <h3>Shopping Cart Simulator</h3>
-              <p>A responsive shopping cart interface built with HTML and CSS.</p>
-              <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">View Shopping Cart Simulator <span aria-hidden="true">↗</span></a>
-            </article>
+      <section class="section" id="shopping-cart-simulator" aria-labelledby="cart-lab-title">
+        <div class="wrap" id="projetos">
+          <p class="label">Featured project</p>
+          <h2 id="cart-lab-title">Shopping Cart Simulator on AWS</h2>
+          <p class="section-lead">I turned the original HTML and CSS cart into a serverless app. CloudFront serves the site from a private S3 bucket. Users sign in with Cognito, and API Gateway validates their access tokens. Lambda calculates prices and saves each user’s cart in DynamoDB.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">Repository <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/README.md">Repository README <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/aws-lab/README.md">Lab guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes-carrinho">
+            <h3>AWS test results</h3>
+            <p class="evidence-note">All 24 automated integration checks passed in <code>us-east-2</code>. CloudFront served the site and configuration over HTTPS (HTTP 200), and S3 denied anonymous access (HTTP 403). Two Cognito users kept independent carts.</p>
+            <div class="result-grid">
+              <article class="result">
+                <h4>Browser · Cognito and DynamoDB</h4>
+                <p>I signed in using the OAuth 2.0 authorization code flow with PKCE. Two mechanical keyboards totaled <strong>R$ 1,300.00</strong> after a page reload and a new login. A consistent DynamoDB read confirmed the quantity. After removal and another reload, the cart was empty.</p>
+              </article>
+              <article class="result load-result cloud-result">
+                <h4>CloudWatch · Both tests</h4>
+                <dl class="metric-list">
+                  <div><dt>API Gateway requests</dt><dd>25</dd></div>
+                  <div><dt>Lambda invocations</dt><dd>20</dd></div>
+                  <div><dt>Matching request IDs</dt><dd>20/20</dd></div>
+                  <div><dt>HTTP 5xx responses</dt><dd>0</dd></div>
+                  <div><dt>Lambda errors and throttles</dt><dd>0 / 0</dd></div>
+                </dl>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/README.md#aws-test-results">Results in the README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/aws-lab/evidence/shopping-cart-pr1-validation.json">Browser and CloudWatch evidence <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/pull/1">Validation record in PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>The 25 requests included three CORS preflights and five expected 4xx responses. I removed the test users and data, the stack and both temporary buckets.</p>
+            </div>
           </div>
         </div>
       </section>
