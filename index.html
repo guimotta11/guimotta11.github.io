@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guilherme Motta’s AWS labs cover SQS event processing, k6 load testing, Android postal code lookups and a serverless shopping cart with CloudFront and Cognito.">
+  <meta name="description" content="Guilherme Motta’s five AWS labs cover SQS, k6 load testing, Android, a serverless shopping cart and automatic rollback on Amazon ECS with Fargate.">
   <meta name="theme-color" content="#101e2e">
   <title>Guilherme Motta | Cloud Computing Portfolio</title>
   <link rel="canonical" href="https://guimotta11.github.io/">
@@ -22,6 +22,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#laboratorio">AWS labs</a>
         <a href="#shopping-cart-simulator">Shopping cart</a>
+        <a href="#projeto-site">Course catalog</a>
         <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
       <nav class="languages" aria-label="Language">
@@ -35,12 +36,13 @@
       <div class="wrap hero">
         <div>
           <h1>Cloud computing <span>in practice.</span></h1>
-          <p class="hero-lead">I study cloud computing through four AWS labs. I process events with SQS, test APIs with k6, cache postal code lookups for an Android app and save shopping carts in DynamoDB.</p>
+          <p class="hero-lead">My five AWS labs cover event processing, load testing, Android, a serverless shopping cart and a course catalog that automatically rolls back failed deployments on ECS.</p>
           <div class="actions">
             <a class="button primary" href="#laboratorio">Explore the AWS labs <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#testes-carga">Load test results</a>
             <a class="button secondary" href="#miniprojeto-mobile">Android CEP lookup</a>
             <a class="button secondary" href="#testes-carrinho">Cart test results</a>
+            <a class="button secondary" href="#testes-ecs">ECS rollback test</a>
           </div>
         </div>
 
@@ -219,6 +221,46 @@
                 <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/pull/1">Validation record in PR #1 <span aria-hidden="true">↗</span></a>
               </div>
               <p>The 25 requests included three CORS preflights and five expected 4xx responses. I removed the test users and data, the stack and both temporary buckets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projeto-site" aria-labelledby="ecs-lab-title">
+        <div class="wrap">
+          <p class="label">Featured project</p>
+          <h2 id="ecs-lab-title">Course catalog on AWS Fargate</h2>
+          <p class="section-lead">I packaged a course catalog with Nginx and stored the container images in Amazon ECR. Amazon ECS runs the catalog on AWS Fargate. An Application Load Balancer checks <code>/health</code> and routes traffic to healthy tasks.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site">Repository <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/README.md">Repository README <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/aws-lab/README.md">Lab guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes-ecs">
+            <h3>AWS validation</h3>
+            <p class="evidence-note">The initial deployment in <code>us-east-2</code> reached a steady state with one healthy Fargate task. The catalog, CSS and <code>/health</code> returned HTTP 200 before and after the rollback.</p>
+            <div class="result-grid">
+              <article class="result">
+                <h4>Automatic rollback on ECS</h4>
+                <p>Revision 2 returned HTTP 503 on <code>/health</code>. CloudWatch recorded 26 failed checks. After three task failures, the ECS circuit breaker restored revision 1 and reported <code>ROLLBACK_SUCCESSFUL</code>.</p>
+              </article>
+              <article class="result load-result cloud-result">
+                <h4>Deployment and rollback</h4>
+                <dl class="metric-list">
+                  <div><dt>Catalog requests with HTTP 200</dt><dd>154/154</dd></div>
+                  <div><dt>Full deployment including rollback</dt><dd>298.376 s</dd></div>
+                  <div><dt>Rollback alone</dt><dd>16.589 s</dd></div>
+                  <div><dt>Healthy targets after rollback</dt><dd>1</dd></div>
+                </dl>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/README.md#aws-validation">Results in the README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/aws-lab/evidence/rollback.json">Rollback evidence <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/pull/1">Validation record in PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>The test sampled the catalog about every two seconds. I removed both test stacks and the two ECR images after validation.</p>
             </div>
           </div>
         </div>

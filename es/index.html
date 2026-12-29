@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laboratorios de AWS de Guilherme Motta con SQS, pruebas de carga con k6, consultas de códigos postales en Android y un carrito con CloudFront y Cognito.">
+  <meta name="description" content="Cinco laboratorios de AWS de Guilherme Motta con SQS, pruebas de carga con k6, Android, un carrito de compras serverless y reversión automática en ECS con Fargate.">
   <meta name="theme-color" content="#101e2e">
   <title>Guilherme Motta | Portafolio de computación en la nube</title>
   <link rel="canonical" href="https://guimotta11.github.io/es/">
@@ -22,6 +22,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <a href="#laboratorio">Laboratorios</a>
         <a href="#shopping-cart-simulator">Carrito de compras</a>
+        <a href="#projeto-site">Catálogo de cursos</a>
         <a href="https://github.com/guimotta11">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
       <nav class="languages" aria-label="Idioma">
@@ -35,12 +36,13 @@
       <div class="wrap hero">
         <div>
           <h1>Computación en la nube <span>en la práctica.</span></h1>
-          <p class="hero-lead">En mis cuatro laboratorios de AWS pongo en práctica la computación en la nube. Proceso eventos con SQS, pruebo APIs con k6, guardo consultas de códigos postales de una aplicación Android y almaceno carritos de compras en DynamoDB.</p>
+          <p class="hero-lead">Mis cinco laboratorios de AWS abarcan el procesamiento de eventos, las pruebas de carga, Android, un carrito de compras serverless y un catálogo de cursos con reversión automática en ECS.</p>
           <div class="actions">
             <a class="button primary" href="#laboratorio">Explorar los laboratorios <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#testes-carga">Resultados de carga</a>
             <a class="button secondary" href="#miniprojeto-mobile">Consulta de CEP en Android</a>
             <a class="button secondary" href="#testes-carrinho">Pruebas del carrito</a>
+            <a class="button secondary" href="#testes-ecs">Reversión en ECS</a>
           </div>
         </div>
 
@@ -219,6 +221,46 @@
                 <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/pull/1">Registro de la validación en el PR #1 <span aria-hidden="true">↗</span></a>
               </div>
               <p>Las 25 solicitudes incluyeron tres solicitudes preliminares de CORS y cinco respuestas 4xx esperadas. Eliminé los usuarios y los datos de prueba, la pila y los dos buckets temporales.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projeto-site" aria-labelledby="ecs-lab-title">
+        <div class="wrap">
+          <p class="label">Proyecto destacado</p>
+          <h2 id="ecs-lab-title">Catálogo de cursos en AWS Fargate</h2>
+          <p class="section-lead">Empaqueté un catálogo de cursos con Nginx y almacené las imágenes de los contenedores en Amazon ECR. Amazon ECS ejecuta el catálogo en AWS Fargate. Un Application Load Balancer comprueba la ruta <code>/health</code> y dirige el tráfico a las tareas saludables.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site">Repositorio <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/README.es.md">README del repositorio <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/aws-lab/README.es.md">Guía del laboratorio <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="evidence" id="testes-ecs">
+            <h3>Validación en AWS</h3>
+            <p class="evidence-note">El despliegue inicial en <code>us-east-2</code> alcanzó un estado estable con una tarea saludable en Fargate. El catálogo, el CSS y la ruta <code>/health</code> devolvieron HTTP 200 antes y después de la reversión.</p>
+            <div class="result-grid">
+              <article class="result">
+                <h4>Reversión automática en ECS</h4>
+                <p>La revisión 2 devolvió HTTP 503 en <code>/health</code>. CloudWatch registró 26 comprobaciones fallidas. Tras tres fallos de tareas, el circuit breaker de ECS restauró la revisión 1 y confirmó <code>ROLLBACK_SUCCESSFUL</code>.</p>
+              </article>
+              <article class="result load-result cloud-result">
+                <h4>Despliegue y reversión</h4>
+                <dl class="metric-list">
+                  <div><dt>Solicitudes al catálogo con HTTP 200</dt><dd>154/154</dd></div>
+                  <div><dt>Despliegue completo con reversión</dt><dd>298,376 s</dd></div>
+                  <div><dt>Tiempo de reversión</dt><dd>16,589 s</dd></div>
+                  <div><dt>Destinos saludables tras la reversión</dt><dd>1</dd></div>
+                </dl>
+              </article>
+            </div>
+            <div class="test-footer">
+              <div class="links">
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/README.es.md#validación-en-aws">Resultados en el README <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/aws-lab/evidence/rollback.json">Evidencias de la reversión <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/guimotta11/projeto-site/pull/1">Registro de la validación en el PR #1 <span aria-hidden="true">↗</span></a>
+              </div>
+              <p>La prueba consultó el catálogo aproximadamente cada dos segundos. Tras la validación, eliminé las dos pilas de prueba y las dos imágenes de ECR.</p>
             </div>
           </div>
         </div>
