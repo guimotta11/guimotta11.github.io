@@ -74,7 +74,7 @@
         <div class="wrap">
           <p class="label">Projeto em destaque</p>
           <h2 id="lab-title">Linha de produção industrial</h2>
-          <p class="section-lead">A fila recebe eventos de peças, e a função Lambda valida cada um. O laboratório usa AWS SAM para definir a infraestrutura e mostra como uma mensagem com falha pode ser processada novamente de forma independente das mensagens bem-sucedidas no mesmo lote.</p>
+          <p class="section-lead">Confirmei que a Lambda aceitou uma peça válida e que o SQS encaminhou a mensagem da peça inválida para a fila de falhas (DLQ) após <strong>cinco tentativas</strong>.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/blob/main/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/linha-de-producao-industrial/blob/main/aws-lab/README.pt-BR.md">Guia de implantação <span aria-hidden="true">↗</span></a>
@@ -108,7 +108,7 @@
         <div class="wrap">
           <p class="label">Projeto em destaque</p>
           <h2 id="load-lab-title">Testes de carga progressiva na AWS</h2>
-          <p class="section-lead">O Grafana k6 aplica carga crescente a um endpoint do API Gateway protegido por IAM e integrado à AWS Lambda. A infraestrutura é definida com AWS SAM, e o CloudWatch registra as métricas da API e da função.</p>
+          <p class="section-lead">A API passou nos quatro critérios do k6. As <strong>258 requisições</strong> retornaram HTTP 200, e o tempo de resposta p95 sob carga foi de <strong>267,17 ms</strong>.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/blob/main/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/carga-progressiva/blob/main/aws-lab/README.pt-BR.md">Guia de implantação <span aria-hidden="true">↗</span></a>
@@ -153,12 +153,12 @@
       <section class="section" id="miniprojeto-mobile" aria-labelledby="cep-lab-title">
         <div class="wrap">
           <p class="label">Projeto em destaque</p>
-          <h2 id="cep-lab-title">Consulta de CEP no Android com AWS</h2>
-          <p class="section-lead">O app Android usa Kotlin, Jetpack Compose e Retrofit. Após o login pelo Cognito, o API Gateway valida o token de acesso. Uma função Lambda em Python verifica se há um endereço válido no cache do DynamoDB antes de consultar o ViaCEP.</p>
+          <h2 id="cep-lab-title">Consulta de CEP serverless na AWS</h2>
+          <p class="section-lead">No Android 15, fiz login com o Cognito e consultei o mesmo CEP duas vezes. A segunda consulta usou o cache do DynamoDB.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/blob/master/aws-lab/README.pt-BR.md">Guia de implantação <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/actions/workflows/mobile-lab.yml" aria-label="Workflow no GitHub Actions · Consulta de CEP no Android com AWS">Workflow no GitHub Actions <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/miniprojeto-mobile/actions/workflows/mobile-lab.yml" aria-label="Workflow no GitHub Actions · Consulta de CEP serverless na AWS">Workflow no GitHub Actions <span aria-hidden="true">↗</span></a>
           </div>
           <div class="evidence" id="testes-cep">
             <h3>Resultados dos testes na AWS</h3>
@@ -193,13 +193,13 @@
       <section class="section" id="shopping-cart-simulator" aria-labelledby="cart-lab-title">
         <div class="wrap" id="projetos">
           <p class="label">Projeto em destaque</p>
-          <h2 id="cart-lab-title">Shopping Cart Simulator na AWS</h2>
-          <p class="section-lead">Transformei o carrinho original em HTML e CSS em uma aplicação serverless. O CloudFront entrega o site a partir de um bucket S3 privado. Os usuários fazem login pelo Cognito e o API Gateway valida os tokens de acesso. A Lambda calcula os preços e salva o carrinho de cada usuário no DynamoDB.</p>
+          <h2 id="cart-lab-title">Carrinho de compras serverless na AWS</h2>
+          <p class="section-lead">O carrinho passou nas <strong>24 verificações de integração</strong> e manteve as quantidades e o valor total após um novo login.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator">Repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/blob/main/aws-lab/README.pt-BR.md">Guia do laboratório <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/actions/workflows/aws-lab.yml" aria-label="Workflow no GitHub Actions · Shopping Cart Simulator na AWS">Workflow no GitHub Actions <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/guimotta11/Shopping-Cart-Simulator/actions/workflows/aws-lab.yml" aria-label="Workflow no GitHub Actions · Carrinho de compras serverless na AWS">Workflow no GitHub Actions <span aria-hidden="true">↗</span></a>
           </div>
           <div class="evidence" id="testes-carrinho">
             <h3>Resultados dos testes na AWS</h3>
@@ -236,7 +236,7 @@
         <div class="wrap">
           <p class="label">Projeto em destaque</p>
           <h2 id="ecs-lab-title">Catálogo de cursos no AWS Fargate</h2>
-          <p class="section-lead">Empacotei um catálogo de cursos com Nginx e armazenei as imagens dos contêineres no Amazon ECR. O Amazon ECS executa o catálogo no AWS Fargate. Um Application Load Balancer verifica a rota <code>/health</code> e encaminha o tráfego para tarefas saudáveis.</p>
+          <p class="section-lead">O ECS voltou à revisão anterior em <strong>16,589 segundos</strong>. As <strong>154 requisições</strong> ao catálogo durante o teste retornaram HTTP 200.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/projeto-site">Repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/projeto-site/blob/main/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
@@ -277,7 +277,7 @@
         <div class="wrap">
           <p class="label">Projeto em destaque</p>
           <h2 id="showcase-title">Full HTML Showcase na AWS</h2>
-          <p class="section-lead">Hospedei um ranking de filmes e um convite de aniversário no CloudFront, com origem privada e versionada no S3. Uma CloudFront Function mapeia quatro URLs curtas para os arquivos HTML. O Origin Access Control permite que o CloudFront leia os arquivos enquanto o S3 bloqueia o acesso anônimo.</p>
+          <p class="section-lead">O CloudFront respondeu às <strong>três consultas repetidas</strong> a <code>/movies</code> usando o cache. Restaurei a versão anterior no S3 e confirmei que a página inicial era idêntica à original.</p>
           <div class="links">
             <a class="text-link" href="https://github.com/guimotta11/Full-HTML-Showcase">Repositório <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://github.com/guimotta11/Full-HTML-Showcase/blob/main/README.pt-BR.md">README do repositório <span aria-hidden="true">↗</span></a>
